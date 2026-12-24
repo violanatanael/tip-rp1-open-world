@@ -1,3 +1,10 @@
+// Tip: Rp1 — 4,213 m, 1 Egg, 2 Islands, 3 Deliveries.
+// An open-world courier game: cross Pulau Kurir and Pulau Struk by motor, on
+// foot, or by boat, deliver one fragile egg, one melting ice cube and one
+// receipt to the giant Receipt Tower, and collect your tip of exactly Rp1.
+// This entrypoint copies game/ and screenshots/ to the output directory and
+// writes dossier.json with the vendored make.fun library, as the kit asks.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -38,11 +45,13 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+const entryTitle = 'Tip: Rp1 — 4,213 m, 1 Egg, 2 Islands, 3 Deliveries';
 try {
   writeFileSync(
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${entryTitle}: dossier written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
